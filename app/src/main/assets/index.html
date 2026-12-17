@@ -209,7 +209,7 @@ function adhan(i,fri){show('adhan','أذان '+name(i,fri),'حان الآن وق
   if(!f){for(let k=0;k<3;k++)[523,659,784,1047].forEach((q,n)=>tone(q,k*4+n*.6,1.6,'sine',.4));clearTimeout(timer);timer=setTimeout(stop,3e4);return}
   let bad=false;const fail=()=>{if(!bad&&player===a){bad=true;next()}},a=player=new Audio(f);a.onended=stop;a.onerror=fail;const p=a.play();if(p&&p.catch)p.catch(fail)};
  next()}
-// رنة جرس وحدة، والشاشة تختفي معها
+// دقة وحدة (ثانية ونصف) وبعدها صمت في الملف، عشان تبقى الشاشة 4 ثواني
 function iqama(i){show('iqama','أقيمت الصلاة','صلاة '+N[i]);
  timer=setTimeout(stop,6e3);if(NA)return;
  player=new Audio('iqama.wav');player.onended=stop;const p=player.play();if(p&&p.catch)p.catch(()=>{})}
