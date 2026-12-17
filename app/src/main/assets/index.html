@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شاشة مواقيت الرياض</title>
+<meta name="claude:search" content="شاشة تلفزيون لمواقيت الصلاة والإقامة في الرياض على تقويم أم القرى، مع ساعة كبيرة وعدّاد للأذان ثم للإقامة. Full-screen prayer times and iqama display for Riyadh, like a mosque clock, with a sky that follows the time of day over a Najdi skyline and settings usable with a TV remote.">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--a:#0e1f3d;--b:#3a4a7c;--far:#33426f;--near:#1b1a2c;--wall:#7a3f25;--deep:#5c2d1a;--jiss:#fbf3e6;--ink:#34170b;--door:#0c6b74}
+body[data-sky=dawn]{--a:#22386b;--b:#a8586a;--far:#6b4a6e;--near:#3a2334}
+body[data-sky=day]{--a:#0f568f;--b:#3a86b4;--far:#2f739f;--near:#6b3a26}
+body[data-sky=dusk]{--a:#3b2c63;--b:#b5523d;--far:#7c3f52;--near:#3d1d22}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--jiss);font:17px/1.5 "Readex Pro",Tahoma,Arial,sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;min-width:44px}
+button:focus{outline:4px solid #fff;outline-offset:3px}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap}
+h1,h2,h3,.k{font-family:"Reem Kufi","Readex Pro",Tahoma,sans-serif;margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-sky="night">
+<style>
+#app{min-height:100%;display:flex;flex-direction:column}
+#sky{position:relative;flex:1 0 auto;overflow:hidden;background:linear-gradient(var(--a),var(--b));padding:20px 16px 150px;display:flex;flex-direction:column}
+#sky>*{position:relative}
+#sky>svg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:140px;display:block}
+#sky>#stars{top:0;bottom:auto;height:75%;opacity:0}
+body[data-sky=night] #stars{opacity:.75}body[data-sky=dawn] #stars{opacity:.3}
+#sun{position:absolute!important;width:150px;height:150px;border-radius:50%;background:#fff;opacity:.13;transform:translate(-50%,50%)}
+#top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+#top h1{font-size:28px;font-weight:700;line-height:1.2}
+#top p{margin:4px 0 0}
+#top button{background:rgba(0,0,0,.28);border-radius:8px;padding:6px 16px;margin:4px 0 4px 8px}
+#mid{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:20px 0}
+#clock{font-size:64px;font-weight:600;line-height:1.1}
+#clock small{font-size:.45em;font-weight:400}
+#next{margin-top:18px}
+#label{font-size:26px;font-weight:500}
+#count{font-size:56px;font-weight:600;line-height:1.15}
+#at{font-size:18px}
+@media (min-aspect-ratio:5/4){
+ #app{height:100%}
+ #sky{flex:1 1 0;padding:3.5vh 4vw 0}
+ #sky>svg{height:24vh}
+ #sun{width:26vh;height:26vh}
+ #top{flex-wrap:nowrap}
+ #top h1{font-size:5vh}#top p{font-size:3vh}
+ #top button{font-size:15px;font-size:max(15px,2.3vh)}
+ #mid{flex:none;flex-direction:row;justify-content:space-between;align-items:flex-end;text-align:right;padding:3vh 0 0}
+ #clock{font-size:8vw;font-size:min(17vh,8.6vw)}
+ #next{margin:0;text-align:left}
+ #label{font-size:4.6vh;font-size:min(5.2vh,3vw);line-height:1.3}
+ #count{font-size:8vw;font-size:min(17vh,8.6vw);line-height:1.1}
+ #at{font-size:2.8vh}
+}
+</style>
+<div id="app">
+<section id="sky">
+ <svg id="stars" viewBox="0 0 160 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="st" fill="#fff"></g></svg>
+ <div id="sun"></div>
+ <svg viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <g fill="var(--far)">
+   <path d="M0 260V205h70v-30h60v45h60v-70h48v50h70v-25h66v45h80v-60h40v40h90v-25h60v40h110v-70h52v50h80v-30h70v45h90v-60h50v40h80v-25h74v45h90v-50h60v30h100v50z"/>
+   <path fill-rule="evenodd" d="M1120 260C1122 160 1124 70 1136 14Q1166 44 1196 14C1208 70 1210 160 1212 260zM1141 38Q1166 62 1191 38Q1188 92 1166 100Q1144 92 1141 38z"/>
+   <path d="M380 260L414 40l4-30 4 30 34 220z"/>
+  </g>
+  <g fill="var(--near)">
+   <path id="crest" d=""/>
+   <path d="M760 260l10-196h60l10 196zM764 66l6-16 8 12 8-16 14-22 14 22 8 16 8-12 6 16z"/>
+   <path transform="translate(290)" d="M250 260q6-70-2-118 8-4 10 0 8 50 6 118zM254 146q-34-34-62-10 30-8 52 12-34-2-46 28 24-22 52-24-14 14-10 38 10-24 18-36 10 14 14 36 8-26-8-38 28 2 46 24-8-30-42-28 24-18 52-10-30-26-66 8z"/>
+   <path transform="translate(-340)" d="M1400 260q-6-60 2-100 6-4 9 0-6 44-2 100zM1405 163q-30-30-54-9 26-7 45 11-30-2-40 24 21-19 45-21-12 12-9 33 9-21 16-31 9 12 12 31 7-22-7-33 24 2 40 21-7-26-36-24 21-16 45-9-26-22-57 7z"/>
+  </g>
+  <g fill="var(--b)"><path d="M793 96l7-14 7 14zM793 130l7-14 7 14zM785 146l7-14 7 14zM801 146l7-14 7 14z"/></g>
+ </svg>
+ <div id="top">
+  <div><h1>مواقيت الصلاة في الرياض</h1><p id="date"></p></div>
+  <div><button id="full" hidden>ملء الشاشة</button><button id="open">الإعدادات</button></div>
+ </div>
+ <div id="mid">
+  <div id="clock" class="n"></div>
+  <div id="next"><div id="label" class="k"></div><div id="count" class="n"></div><div id="at"></div></div>
+ </div>
+</section>
+<style>
+#wall{background:var(--wall);padding:0 16px 20px}
+#frieze{height:22px;margin:0 -16px 14px;background:linear-gradient(135deg,var(--deep) 50%,transparent 50%) 0 0/22px 22px,linear-gradient(225deg,var(--deep) 50%,transparent 50%) 0 0/22px 22px}
+.p{display:grid;grid-template-columns:1.2fr 1fr 1fr;align-items:center;padding:10px 14px;border-radius:6px}
+.p+.p{margin-top:4px}
+.p h2{font-size:24px;font-weight:700}
+.p div{font-size:14px;line-height:1.3}
+.p b{display:block;font-size:22px;font-weight:600;text-align:right}.p b.w{font-size:17px;line-height:1.75}
+.p.on{background:var(--jiss);color:var(--ink)}
+.p.past{background:var(--deep)}
+#note{margin:14px 0 0;font-size:14px}
+@media (min-aspect-ratio:5/4){
+ #wall{padding:0 3vw 2vh}
+ #frieze{height:3vh;margin:0 -3vw 2vh;background-size:3vh 3vh}
+ #rows{display:grid;grid-template-columns:repeat(6,1fr);grid-gap:1vw}
+ .p,.p+.p{margin:0;display:block;text-align:center;padding:1.6vh .5vw}
+ .p h2{font-size:5vh;font-size:min(5.4vh,3.2vw);line-height:1.25}
+ .p div{font-size:2.4vh;font-size:max(13px,2.4vh)}
+ .p b{font-size:3vw;font-size:min(6vh,3.2vw);line-height:1.2}
+ .p b{text-align:center}.p b.w{font-size:1.9vw;font-size:min(3.4vh,1.9vw);line-height:2.1;white-space:nowrap}
+ .p div+div{margin-top:.8vh}
+ #note{margin-top:1.4vh;font-size:max(13px,2vh);text-align:center}
+}
+</style>
+<section id="wall"><div id="frieze"></div><div id="rows"></div><p id="note"></p></section>
+</div>
+<style>
+#set{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--jiss);color:var(--ink);overflow:auto;padding:24px 16px;z-index:5}
+#set>div{max-width:900px;margin:auto}
+#set h2{font-size:34px}
+#set button{background:#ead9c0;border-radius:8px;padding:6px 14px}
+#set button:focus{outline-color:var(--door)}
+#set #close{background:var(--door);color:#fff;margin-top:20px;padding:8px 32px}
+.r{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;align-items:center;padding:8px 0;border-bottom:1px solid #d9c3a3}
+.r span{display:flex;align-items:center;justify-content:center}
+.r i{font-style:normal;width:3.2em;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+.r.h{font-size:14px;text-align:center}
+#opts{display:flex;flex-wrap:wrap;margin-top:14px}
+#set #opts button{margin:4px 0 4px 8px}
+@media (min-aspect-ratio:5/4) and (min-height:700px){#set{font-size:2.5vh}#set>div{max-width:80vw}#set h2{font-size:5vh}.r.h{font-size:2.2vh}#set button{min-height:6vh;min-width:6vh}}
+@media(max-width:480px){.r.h span{padding:0 8px}.r{grid-template-columns:.7fr 1.5fr 1.5fr}.r i{width:2.2em}#set .r button{padding:0}}
+</style>
+<section id="set" role="dialog" aria-label="الإعدادات" hidden><div>
+ <h2>الإعدادات</h2><p id="mode"></p>
+ <div class="r h"><b></b><span>الإقامة بعد الأذان (دقيقة)</span><span>تعديل وقت الأذان (دقيقة)</span></div>
+ <div id="steps"></div>
+ <div id="opts"></div>
+ <button id="close">تم</button>
+</div></section>
+<style>
+#alert{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9;background:var(--jiss);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#alert.iqama{background:var(--door);color:#fff}
+#alert h2{font-size:56px;font-size:min(16vh,11vw);line-height:1.3}
+#alert p{font-size:24px;font-size:max(20px,4vh);margin:0 0 5vh}
+#alert button{background:var(--deep);color:#fff;border-radius:8px;padding:10px 48px;font-size:max(18px,3vh)}
+#alert button:focus{outline-color:var(--door)}
+#alert.iqama button:focus{outline-color:#fff}
+</style>
+<section id="alert" role="alertdialog" aria-labelledby="al-t" hidden><h2 id="al-t"></h2><p id="al-p"></p><button id="al-x">إيقاف</button></section>
+<script>
+{
+/*CALC*/
+const LAT=24.6877,LNG=46.7219,D=Math.PI/180;
+// يرجع دقائق من منتصف الليل بتوقيت الرياض: فجر، شروق، ظهر، عصر، مغرب، عشاء
+function times(y,m,d,ram){
+ const base=Date.UTC(y,m,d)/864e5+2440587.5-2451545;
+ const sun=min=>{const t=base+(min-180)/1440,g=(357.529+.98560028*t)*D,q=280.459+.98564736*t,
+  L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*D,e=(23.439-.00000036*t)*D;
+  let ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/D,eq=((q-ra)%360+540)%360-180;
+  return{dec:Math.asin(Math.sin(e)*Math.sin(L)),noon:720-eq*4+(45-LNG)*4}};
+ const at=(guess,alt,dir)=>{let r=guess;for(let i=0;i<3;i++){const s=sun(r),a=alt(s.dec);
+  r=s.noon+dir*4*Math.acos((Math.sin(a)-Math.sin(LAT*D)*Math.sin(s.dec))/(Math.cos(LAT*D)*Math.cos(s.dec)))/D}return r};
+ const mg=Math.round(at(1080,()=>-.833*D,1));
+ return[at(300,()=>-18.5*D,-1),at(360,()=>-.833*D,-1),sun(720).noon,
+  at(900,x=>Math.atan(1/(1+Math.tan(Math.abs(LAT*D-x)))),1),mg,mg+(ram?120:90)].map(Math.round);
+}
+/*END*/
+const $=i=>document.getElementById(i),N=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
+const DEF=()=>({iq:[25,0,20,20,10,20],riq:[10,0,20,20,10,10],ad:[0,0,0,0,0,0],h24:false,adh:true,iqs:true,hj:0});
+let S=DEF();
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('riyadh-prayer')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('riyadh-prayer',JSON.stringify(S))}catch(e){}};
+const p2=n=>String(n).padStart(2,'0');
+// كل الحساب بتوقيت الرياض مهما كانت منطقة الجهاز
+const riyadh=()=>new Date(Date.now()+108e5);
+const hijri=(ms,loc,o)=>{try{return new Intl.DateTimeFormat(loc+'-u-ca-islamic-umalqura-nu-latn',Object.assign({timeZone:'UTC'},o)).format(new Date(ms+S.hj*864e5))}catch(e){return''}};
+const isRam=ms=>parseInt(hijri(ms,'en',{month:'numeric'}),10)===9;
+let cache={};
+function day(ms){
+ const d=new Date(ms),k=Math.floor(ms/864e5);
+ if(cache[k])return cache[k];
+ const ram=isRam(ms),t=times(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),ram).map((v,i)=>v+S.ad[i]);
+ return cache[k]={t,ram,fri:d.getUTCDay()===5,iq:ram?S.riq:S.iq};
+}
+const name=(i,fri)=>i===2&&fri?'الجمعة':N[i];
+const fmt=min=>{const h=Math.floor(min/60)%24,m=p2(min%60);return S.h24?p2(h)+':'+m:(h%12||12)+':'+m};
+const dur=s=>{const h=Math.floor(s/3600);return(h?h+':':'')+p2(Math.floor(s/60)%60)+':'+p2(s%60)};
+const put=(e,v)=>{if(e.textContent!==v)e.textContent=v};
+let ac,last='',drawn='';
+// نغمة احتياطية إذا ما فيه ملف أذان، وصفارات متقطعة للإقامة
+function tone(f,at,len,type,vol){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.03);g.gain.setValueAtTime(vol,t+len*.6);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(out);o.start(t);o.stop(t+len+.05)}
+let out,player,timer;
+function silence(){clearTimeout(timer);if(player){player.onended=player.onerror=null;player.pause();player=null}if(out){out.disconnect();out=null}}
+function stop(){silence();$('alert').hidden=true;const b=$('set').hidden?$('open'):$('close');b.focus()}
+function show(cls,t,p){silence();wake();if(ac){out=ac.createGain();out.connect(ac.destination)}
+ $('alert').className=cls;$('al-t').textContent=t;$('al-p').textContent=p;$('alert').hidden=false;$('al-x').focus()}
+// ملفات الصوت: adhan-fajr.mp3 للفجر وadhan.mp3 للباقي
+function adhan(i,fri){show('adhan','أذان '+name(i,fri),'حان الآن وقت الصلاة في الرياض');
+ const list=i===0?['adhan-fajr.mp3','adhan.mp3']:['adhan.mp3'];
+ timer=setTimeout(stop,6e5);
+ const next=()=>{const f=list.shift();
+  if(!f){for(let k=0;k<3;k++)[523,659,784,1047].forEach((q,n)=>tone(q,k*4+n*.6,1.6,'sine',.4));clearTimeout(timer);timer=setTimeout(stop,3e4);return}
+  let bad=false;const fail=()=>{if(!bad&&player===a){bad=true;next()}},a=player=new Audio(f);a.onended=stop;a.onerror=fail;const p=a.play();if(p&&p.catch)p.catch(fail)};
+ next()}
+function iqama(i){show('iqama','أقيمت الصلاة','صلاة '+N[i]);
+ for(let k=0;k<4;k++)for(let b=0;b<3;b++)tone(988,k*2+b*.4,.28,'square',.25);
+ timer=setTimeout(stop,3e4)}
+const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
+
+function tick(){
+ const now=riyadh(),ms=now.getTime(),T=day(ms),sec=now.getUTCHours()*3600+now.getUTCMinutes()*60+now.getUTCSeconds(),h=now.getUTCHours();
+ put($('clock').firstChild,(S.h24?p2(h):h%12||12)+':'+p2(now.getUTCMinutes())+':'+p2(now.getUTCSeconds()));
+ let st=null;
+ for(const i of[0,2,3,4,5]){
+  const a=T.t[i]*60,q=a+T.iq[i]*60,j=T.fri&&i===2;
+  if(j&&sec>=a&&sec<a+1800)st={i,ph:'jum',l:'حان وقت صلاة الجمعة',c:'الخطبة',at:''};
+  else if(!j&&sec>=a&&sec<q)st={i,ph:'iq',l:'باقي على إقامة '+N[i],c:dur(q-sec),at:'الإقامة '+fmt(T.t[i]+T.iq[i])};
+  else if(!j&&sec>=q&&sec<q+600)st={i,ph:'pray',l:'صلاة '+N[i],c:'أقيمت الصلاة',at:''};
+ }
+ let tom=null;
+ if(!st){
+  let i=[0,2,3,4,5].find(i=>T.t[i]*60>sec);
+  if(i===undefined){tom=day(ms+864e5);st={i:0,ph:'ad',l:'باقي على أذان الفجر',c:dur(tom.t[0]*60+86400-sec),at:'الأذان '+fmt(tom.t[0])+' غدًا'}}
+  else st={i,ph:'ad',l:'باقي على أذان '+name(i,T.fri),c:dur(T.t[i]*60-sec),at:'الأذان '+fmt(T.t[i])};
+ }
+ put($('label'),st.l);put($('count'),st.c);put($('at'),st.at);
+ $('count').style.direction=/\d/.test(st.c)?'ltr':'rtl';
+ const key=st.ph+st.i;
+ // يشتغل الصوت فقط إذا دخل الوقت قبل أقل من دقيقة (مو بعد ما يصحى الجهاز متأخر)
+ if(last&&last!==key){const a=T.t[st.i]*60;
+  if((st.ph==='iq'||st.ph==='jum')&&S.adh&&sec-a<60)adhan(st.i,T.fri);
+  if(st.ph==='pray'&&S.iqs&&sec-a-T.iq[st.i]*60<60)iqama(st.i)}
+ last=key;
+ const mn=sec/60,t=T.t,sky=mn<t[0]||mn>=t[4]+45?'night':mn<t[1]+15?'dawn':mn<t[4]-50?'day':'dusk';
+ if(document.body.dataset.sky!==sky)document.body.dataset.sky=sky;
+ const f=(mn-t[1])/(t[4]-t[1]);$('sun').hidden=f<0||f>1;
+ $('sun').style.left=(92-84*f)+'%';$('sun').style.bottom=(12+62*Math.sin(Math.PI*Math.max(0,Math.min(1,f))))+'%';
+ const sig=[Math.floor(ms/864e5),key,!!tom,JSON.stringify(S)].join();
+ if(sig!==drawn){drawn=sig;
+  const g={timeZone:'UTC'},hd=hijri(ms,'ar',{day:'numeric',month:'long',year:'numeric'});
+  let gd='';try{gd=new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn',Object.assign({weekday:'long',day:'numeric',month:'long',year:'numeric'},g)).format(now)}catch(e){gd=now.getUTCFullYear()+'/'+(now.getUTCMonth()+1)+'/'+now.getUTCDate()}
+  put($('date'),gd+(hd?' · '+hd:''));
+  $('rows').innerHTML=N.map((x,i)=>{const X=tom&&i===0?tom:T,a=X.t[i],fr=X.fri&&i===2,on=st.i===i,past=!on&&!tom&&a*60<=sec||tom&&i>0;
+   return'<div class="p'+(on?' on':past?' past':'')+'"><h2>'+name(i,X.fri)+(tom&&i===0?' غدًا':'')+'</h2><div>'+(i===1?'الوقت':'الأذان')+'<b class="n" style="display:block">'+fmt(a)+'</b></div><div>'+(i===1?'&nbsp;<b>&nbsp;</b>':'الإقامة<b'+(fr?' class="w"':' class="n" style="display:block"')+'>'+(fr?'بعد الخطبة':fmt(a+X.iq[i]))+'</b>')+'</div></div>'}).join('');
+  put($('note'),'الأذان محسوب بطريقة أم القرى، وقد يفرق دقيقة عن التقويم الرسمي. الإقامة حسب المدد المضبوطة في الإعدادات.');
+ }
+}
+function settings(){
+ const ram=day(riyadh().getTime()).ram,k=ram?'riq':'iq';
+ $('mode').textContent=ram?'مدد الإقامة هنا خاصة برمضان.':'مدد الإقامة هنا لغير رمضان. في رمضان تتحول الشاشة تلقائيًا لمدد رمضان.';
+ const st=(a,i,v)=>'<span><button id="'+a+i+'m" data-a="'+a+'" data-i="'+i+'" data-d="-1" aria-label="إنقاص '+N[i]+'">−</button><i>'+v+'</i><button id="'+a+i+'p" data-a="'+a+'" data-i="'+i+'" data-d="1" aria-label="زيادة '+N[i]+'">+</button></span>';
+ $('steps').innerHTML=[0,2,3,4,5].map(i=>'<div class="r"><b class="k">'+N[i]+'</b>'+st(k,i,S[k][i])+st('ad',i,(S.ad[i]>0?'+':'')+S.ad[i])+'</div>').join('');
+ $('opts').innerHTML='<button id="o-h24">الساعة: '+(S.h24?'24':'12')+'</button><button id="o-adh">الأذان: '+(S.adh?'شغال':'مطفي')+'</button><button id="o-iqs">إشارة الإقامة: '+(S.iqs?'شغالة':'مطفية')+'</button><button id="o-ta">تجربة الأذان</button><button id="o-tf">تجربة أذان الفجر</button><button id="o-ti">تجربة الإقامة</button><button id="o-hj">تعديل الهجري: '+S.hj+'</button><button id="o-def">رجوع للأصل</button>';
+}
+$('set').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset,id=b.id;
+ if(id==='close'){history.back();return}
+ if(d.a){const lo=d.a==='ad'?-30:0;S[d.a][d.i]=Math.max(lo,Math.min(60,S[d.a][d.i]+ +d.d))}
+ if(id==='o-h24')S.h24=!S.h24;
+ if(id==='o-ta')return adhan(2);
+ if(id==='o-tf')return adhan(0);
+ if(id==='o-ti')return iqama(2);
+ if(id==='o-adh')S.adh=!S.adh;
+ if(id==='o-iqs')S.iqs=!S.iqs;
+ if(id==='o-hj')S.hj=S.hj===1?-1:S.hj+1;
+ if(id==='o-def')S=DEF();
+ cache={};save();settings();last='';tick();const f=$(id);if(f)f.focus()});
+$('al-x').onclick=stop;
+$('open').onclick=()=>{settings();if($('set').hidden)history.pushState(1,'');$('set').hidden=false;$('close').focus();$('set').scrollTop=0};
+$('full').onclick=()=>{const r=document.documentElement,f=r.requestFullscreen||r.webkitRequestFullscreen;
+ try{if(document.fullscreenElement)document.exitFullscreen();else if(f){const x=f.call(r);if(x&&x.catch)x.catch(()=>{})}}catch(e){}
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}};
+addEventListener('pointerdown',wake);
+addEventListener('popstate',()=>{$('set').hidden=true;$('open').focus()});
+// التنقل بأسهم الريموت: أقرب زر في اتجاه السهم
+addEventListener('keydown',e=>{wake();const al=!$('alert').hidden,open=!$('set').hidden;
+ if(al){if(e.key==='Escape')stop();else if(/^Arrow/.test(e.key)){e.preventDefault();$('al-x').focus()}return}
+ if(e.key==='Escape'&&open){$('close').click();return}
+ const v={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!v)return;
+ const bs=[...(open?$('set'):$('top')).querySelectorAll('button:not([hidden])')],c=document.activeElement;e.preventDefault();
+ if(!bs.includes(c)){bs[0].focus();return}
+ const r=c.getBoundingClientRect();let best,bd=1e9;
+ for(const b of bs){if(b===c)continue;const q=b.getBoundingClientRect(),dx=q.left+q.width/2-r.left-r.width/2,dy=q.top+q.height/2-r.top-r.height/2,
+  al=dx*v[0]+dy*v[1],ac2=Math.abs(dx*v[1])+Math.abs(dy*v[0]);if(al<8||v[0]&&ac2>20)continue;const s=al+ac2*(v[1]?.5:2);if(s<bd){bd=s;best=b}}
+ if(best){best.focus();best.scrollIntoView({block:'nearest'})}});
+$('st').innerHTML=Array.from({length:60},(_,i)=>'<circle cx="'+(i*61.8%160).toFixed(1)+'" cy="'+(i*i*7.3%58).toFixed(1)+'" r="'+(i%5?.12:.24)+'"/>').join('');
+let c='M0 260V216';for(let x=0;x<1600;x+=40){const y=x>560&&x<1000?176:x>=1000&&x<1240||x<160?200:216;c+='L'+x+' '+y+'l10 0 10-16 10 16 10 0'}
+$('crest').setAttribute('d',c+'V260z');
+$('clock').appendChild(document.createTextNode(''));
+wake();
+tick();setInterval(tick,250);$('open').focus();
+}
+</script>
+</body>
+</html>

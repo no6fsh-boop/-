@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.riyadh.prayertv'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.riyadh.prayertv'
+        minSdk 21
+        targetSdk 34
+        versionCode 3
+        versionName '1.2'
+    }
+}
