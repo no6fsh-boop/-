@@ -163,7 +163,7 @@ function times(y,m,d,ram){
 }
 /*END*/
 const $=i=>document.getElementById(i),N=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
-const DEF=()=>({iq:[25,0,20,20,10,20],riq:[10,0,20,20,10,10],ad:[0,0,0,0,0,0],h24:false,adh:true,iqs:true,hj:0});
+const DEF=()=>({iq:[25,0,20,20,10,20],riq:[10,0,20,20,10,10],ad:[0,0,0,0,0,0],h24:false,adh:true,iqs:true,mz:1,hj:0});
 let S=DEF();
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('riyadh-prayer')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('riyadh-prayer',JSON.stringify(S))}catch(e){}};
@@ -192,9 +192,9 @@ function silence(){clearTimeout(timer);if(player){player.onended=player.onerror=
 function stop(){silence();$('alert').hidden=true;const b=$('set').hidden?$('open'):$('close');b.focus()}
 function show(cls,t,p){silence();wake();if(ac){out=ac.createGain();out.connect(ac.destination)}
  $('alert').className=cls;$('al-t').textContent=t;$('al-p').textContent=p;$('alert').hidden=false;$('al-x').focus()}
-// ملفات الصوت: adhan-fajr.mp3 للفجر وadhan.mp3 للباقي
+// ملفات الصوت: adhan-fajr.mp3 للفجر، وadhan.mp3 أو adhan2.mp3 حسب المؤذن المختار
 function adhan(i,fri){show('adhan','أذان '+name(i,fri),'حان الآن وقت الصلاة في الرياض');
- const list=i===0?['adhan-fajr.mp3','adhan.mp3']:['adhan.mp3'];
+ const list=S.mz===2?['adhan2.mp3','adhan.mp3']:['adhan.mp3','adhan2.mp3'];if(i===0)list.unshift('adhan-fajr.mp3');
  timer=setTimeout(stop,6e5);
  const next=()=>{const f=list.shift();
   if(!f){for(let k=0;k<3;k++)[523,659,784,1047].forEach((q,n)=>tone(q,k*4+n*.6,1.6,'sine',.4));clearTimeout(timer);timer=setTimeout(stop,3e4);return}
@@ -248,7 +248,7 @@ function settings(){
  $('mode').textContent=ram?'مدد الإقامة هنا خاصة برمضان.':'مدد الإقامة هنا لغير رمضان. في رمضان تتحول الشاشة تلقائيًا لمدد رمضان.';
  const st=(a,i,v)=>'<span><button id="'+a+i+'m" data-a="'+a+'" data-i="'+i+'" data-d="-1" aria-label="إنقاص '+N[i]+'">−</button><i>'+v+'</i><button id="'+a+i+'p" data-a="'+a+'" data-i="'+i+'" data-d="1" aria-label="زيادة '+N[i]+'">+</button></span>';
  $('steps').innerHTML=[0,2,3,4,5].map(i=>'<div class="r"><b class="k">'+N[i]+'</b>'+st(k,i,S[k][i])+st('ad',i,(S.ad[i]>0?'+':'')+S.ad[i])+'</div>').join('');
- $('opts').innerHTML='<button id="o-h24">الساعة: '+(S.h24?'24':'12')+'</button><button id="o-adh">الأذان: '+(S.adh?'شغال':'مطفي')+'</button><button id="o-iqs">إشارة الإقامة: '+(S.iqs?'شغالة':'مطفية')+'</button><button id="o-ta">تجربة الأذان</button><button id="o-tf">تجربة أذان الفجر</button><button id="o-ti">تجربة الإقامة</button><button id="o-hj">تعديل الهجري: '+S.hj+'</button><button id="o-def">رجوع للأصل</button>';
+ $('opts').innerHTML='<button id="o-h24">الساعة: '+(S.h24?'24':'12')+'</button><button id="o-adh">الأذان: '+(S.adh?'شغال':'مطفي')+'</button><button id="o-iqs">إشارة الإقامة: '+(S.iqs?'شغالة':'مطفية')+'</button><button id="o-mz">المؤذن: '+(S.mz===2?'الثاني':'الأول')+'</button><button id="o-ta">تجربة الأذان</button><button id="o-tf">تجربة أذان الفجر</button><button id="o-ti">تجربة الإقامة</button><button id="o-hj">تعديل الهجري: '+S.hj+'</button><button id="o-def">رجوع للأصل</button>';
 }
 $('set').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  const d=b.dataset,id=b.id;
@@ -259,6 +259,7 @@ $('set').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(id==='o-tf')return adhan(0);
  if(id==='o-ti')return iqama(2);
  if(id==='o-adh')S.adh=!S.adh;
+ if(id==='o-mz')S.mz=S.mz===2?1:2;
  if(id==='o-iqs')S.iqs=!S.iqs;
  if(id==='o-hj')S.hj=S.hj===1?-1:S.hj+1;
  if(id==='o-def')S=DEF();
